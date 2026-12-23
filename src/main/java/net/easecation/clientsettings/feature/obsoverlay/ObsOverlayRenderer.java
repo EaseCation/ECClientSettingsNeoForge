@@ -67,8 +67,10 @@ final class ObsOverlayRenderer implements AutoCloseable {
         int width = Math.max(1, minecraft.getMainRenderTarget().width);
         int height = Math.max(1, minecraft.getMainRenderTarget().height);
         guiTarget = new TextureTarget("EC OBS GUI overlay", width, height, true);
-        worldTarget = new TextureTarget("EC OBS world overlay", width, height, true);
-        publicAliasTarget = new TextureTarget("EC OBS public player aliases", width, height, true);
+        // 世界覆盖层要拷入主画面的深度，格式必须一致；是否带模板由各模组在启动时决定
+        boolean stencil = minecraft.getMainRenderTarget().useStencil;
+        worldTarget = new TextureTarget("EC OBS world overlay", width, height, true, stencil);
+        publicAliasTarget = new TextureTarget("EC OBS public player aliases", width, height, true, stencil);
         discardTarget = new TextureTarget("EC OBS discarded content", 1, 1, true);
         overlayGuiRenderer = new GuiRenderer(
                 overlayGuiState,
