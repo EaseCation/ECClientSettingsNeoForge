@@ -1,5 +1,6 @@
 package net.easecation.clientsettings;
 
+import net.easecation.clientsettings.combat.ServerSwordDefense;
 import net.easecation.clientsettings.client.ClientSettingsEvents;
 import net.easecation.clientsettings.client.ClientSettingsKeyMappings;
 import net.easecation.clientsettings.client.BedrockBlockLodIntegration;
@@ -67,6 +68,9 @@ public final class ECClientSettings {
         NeoForge.EVENT_BUS.addListener(KeystrokesInputTracker::onClientStopping);
         NeoForge.EVENT_BUS.addListener(ClientSettingsEvents::onScreenKeyPressed);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, ClientSettingsEvents::onScreenInit);
+        NeoForge.EVENT_BUS.addListener(ServerSwordDefense::receive);
+        NeoForge.EVENT_BUS.addListener(ServerSwordDefense::disconnect);
+        NeoForge.EVENT_BUS.addListener(ServerSwordDefense::tick);
         NeoForge.EVENT_BUS.addListener(WindowAppearanceEvents::onModEvent);
         NeoForge.EVENT_BUS.addListener(WindowAppearanceEvents::onDisconnected);
         NeoForge.EVENT_BUS.addListener(ObsOverlayRuntime::onLoggingOut);
